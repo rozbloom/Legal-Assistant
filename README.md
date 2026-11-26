@@ -30,7 +30,7 @@ Early development. See the roadmap in `docs/` once added.
 
 | Area | State |
 |---|---|
-| Data collection | Waiting on Ministry of Justice permission (see Data below) |
+| Data collection | from Ministry of Justice permission |
 | Chunking and metadata | In progress |
 | Retrieval and answering | Not started |
 | Web / Telegram app | Not started |
@@ -131,11 +131,11 @@ We measure the system on a test set of at least 100 questions written with input
 
 | Name | Role |
 |---|---|
-| [Name] | Data and NLP pipeline |
-| [Name] | Retrieval and AI |
-| [Name] | Application and evaluation |
+| Roza Getachew | Data and NLP pipeline |
+| Rediet Mengistu | Retrieval and AI |
+| Yohannes Amsalu | Application and evaluation |
 
-Supervisor: [Name]
+Supervisor: Bisrat Getnet
 
 ## License
 
