@@ -17,24 +17,26 @@ Rather than issuing autonomous verdicts, **Legal Aid Assistant** acts as a **hum
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart BT
+flowchart TD
 
-    CORPUS["1. STRUCTURED BILINGUAL LEGAL CORPUS<br/>(KNOWLEDGE BASE)<br/><br/>Proclamations & Cassation<br/>Paired AM/EN JSON Records"]
+    A["1. Structured Bilingual Legal Corpus<br/>Knowledge Base<br/><br/>Proclamations and Cassation<br/>Paired AM/EN JSON Records"]
 
-    RETRIEVAL["2. MULTILINGUAL INDEXING & RETRIEVAL LAYER<br/><br/>BAAI/bge-m3 Embeddings<br/>ChromaDB + Metadata Filters"]
+    B["2. Multilingual Indexing and Retrieval Layer<br/><br/>BAAI/bge-m3 Embeddings<br/>ChromaDB and Metadata Filters"]
 
-    INTAKE["3. CASE INTAKE & FACT / ISSUE EXTRACTION MODULE<br/><br/>Parties • Timeline • Claims<br/>Contradiction & Gap Flagging"]
+    C["3. Case Intake and Fact/Issue Extraction<br/><br/>Parties, Timeline, Claims<br/>Contradiction and Gap Flagging"]
 
-    LLM["4. GROUNDED REASONING & DRAFT GENERATION (LLM)<br/><br/>Strict Citation Rules<br/>Zero-Hallucination Fallback<br/>No Verdicts"]
+    D["4. Grounded Reasoning and Draft Generation<br/><br/>Strict Citation Rules<br/>Zero-Hallucination Fallback<br/>No Verdicts"]
 
-    UI["5. VERIFICATION UI & EVALUATION HARNESS<br/><br/>Dual-Panel Source Viewer<br/>Citation & Faithfulness Benchmarks"]
+    E["5. Verification UI and Evaluation Harness<br/><br/>Dual-Panel Source Viewer<br/>Citation and Faithfulness Benchmarks"]
 
-    JUDGE["HUMAN JUDGE / LEGAL AID REVIEWER<br/><br/>Reviews Draft Briefs • Audits Citations • Makes Final Decisions"]
+    F["Human Judge / Legal Aid Reviewer<br/><br/>Reviews Draft Briefs<br/>Audits Citations<br/>Makes Final Decisions"]
 
-
-    CORPUS --> RETRIEVAL
-    RETRIEVAL --> INTAKE
-    RETRIEVAL --> LLM
-    INTAKE --> LLM
+    A --> B
+    B --> C
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+```
     LLM --> UI
     UI -->|"Side-by-Side Verification"| JUDGE
