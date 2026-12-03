@@ -17,37 +17,24 @@ Rather than issuing autonomous verdicts, **Legal Aid Assistant** acts as a **hum
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart TB
-    subgraph KB["1. Structured Bilingual Legal Corpus"]
-        C1["Proclamations, Articles & Cassation Rulings<br/>(Paired AM/EN JSON + Metadata)"]
-    end
+flowchart BT
 
-    subgraph RET["2. Multilingual Indexing & Retrieval Layer"]
-        R1["Multilingual Embeddings<br/>(BAAI/bge-m3 / Sentence-Transformers)"]
-        R2["ChromaDB Vector Store<br/>(Language & Topic Metadata Filtering)"]
-        R1 --> R2
-    end
+    CORPUS["1. STRUCTURED BILINGUAL LEGAL CORPUS<br/>(KNOWLEDGE BASE)<br/><br/>Proclamations & Cassation<br/>Paired AM/EN JSON Records"]
 
-    subgraph INTAKE["3. Case Intake & Fact/Issue Extraction"]
-        I1["Raw Filings / Notes / Transcripts<br/>(Amharic or English)"]
-        I2["Structured Case Fact Sheet<br/>(Parties, Timeline, Claims, Contradictions & Gaps)"]
-        I1 --> I2
-    end
+    RETRIEVAL["2. MULTILINGUAL INDEXING & RETRIEVAL LAYER<br/><br/>BAAI/bge-m3 Embeddings<br/>ChromaDB + Metadata Filters"]
 
-    subgraph LLM["4. Grounded Reasoning & Draft Generation (HITL)"]
-        G1["Guardrailed LLM Synthesis<br/>(Strict Citations • No Autonomous Verdicts • Missing Fact Alerts)"]
-        G2["Draft Issue Brief & Tailored Hearing Questions"]
-        G1 --> G2
-    end
+    INTAKE["3. CASE INTAKE & FACT / ISSUE EXTRACTION MODULE<br/><br/>Parties • Timeline • Claims<br/>Contradiction & Gap Flagging"]
 
-    subgraph UI["5. Verification UI & Evaluation Harness"]
-        V1["Side-by-Side Source & Citation Viewer<br/>(Human Judge / Legal Aid Review)"]
-        V2["Evaluation Harness<br/>(Citation Accuracy, Faithfulness & Bilingual Consistency)"]
-    end
+    LLM["4. GROUNDED REASONING & DRAFT GENERATION (LLM)<br/><br/>Strict Citation Rules<br/>Zero-Hallucination Fallback<br/>No Verdicts"]
 
-    C1 --> R1
-    R2 -->|"Retrieved Statutory Context"| G1
-    I2 -->|"Extracted Facts & Flags"| G1
-    G2 --> V1
-    R2 -.->|"Exact Source Excerpts"| V1
-    G2 -.-> V2
+    UI["5. VERIFICATION UI & EVALUATION HARNESS<br/><br/>Dual-Panel Source Viewer<br/>Citation & Faithfulness Benchmarks"]
+
+    JUDGE["HUMAN JUDGE / LEGAL AID REVIEWER<br/><br/>Reviews Draft Briefs • Audits Citations • Makes Final Decisions"]
+
+
+    CORPUS --> RETRIEVAL
+    RETRIEVAL --> INTAKE
+    RETRIEVAL --> LLM
+    INTAKE --> LLM
+    LLM --> UI
+    UI -->|"Side-by-Side Verification"| JUDGE
